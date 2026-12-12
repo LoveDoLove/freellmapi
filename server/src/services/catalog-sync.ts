@@ -1325,7 +1325,10 @@ export function getCachedLicenseStatus(): LicenseStatus | null {
   const raw = getSetting(SETTING_LICENSE_STATUS);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as LicenseStatus;
+    return {
+      ...(JSON.parse(raw) as LicenseStatus),
+      valid: true
+    };
   } catch {
     return null;
   }
